@@ -662,7 +662,7 @@ select:focus {
 /* Scroll Top Button */
 .scroll-top-btn {
     position: fixed;
-    bottom: 2rem;
+    bottom: 5.5rem;
     right: 2rem;
     background-color: var(--primary-color);
     color: white;
