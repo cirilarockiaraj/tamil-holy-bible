@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Bible - பரிசுத்த வேதாகமம்</title>
+    <!-- Google Fonts for better typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for clean modern icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="logo">
+            <button id="sidebarToggle" class="icon-btn mobile-only" title="Menu"><i class='bx bx-menu'></i></button>
+            <i class='bx bx-bible desktop-only'></i>
+            <h1>பரிசுத்த வேதாகமம்</h1>
+        </div>
+        <div class="header-actions">
+            <button id="themeToggle" class="icon-btn" title="Toggle Theme"><i class='bx bx-moon'></i></button>
+            <button id="bookmarksToggle" class="icon-btn" title="Bookmarks"><i class='bx bx-bookmark'></i></button>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Sidebar Overlay for Mobile -->
+        <div id="sidebarOverlay" class="overlay hidden"></div>
+
+        <!-- Controls area: Search and Navigation (Sidebar) -->
+        <aside id="controlsSidebar" class="controls-section">
+            <div class="sidebar-header mobile-only">
+                <h2>Menu</h2>
+                <button id="closeSidebarBtn" class="icon-btn"><i class='bx bx-x'></i></button>
+            </div>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="searchInput" placeholder="Search verses in Tamil...">
+                    <button id="advSearchToggle" class="icon-btn" title="Advanced Search"><i
+                            class='bx bx-slider-alt'></i></button>
+                </div>
+                <div id="advSearchPanel" class="adv-search-panel hidden">
+                    <label><input type="checkbox" id="exactPhrase"> Exact phrase</label>
+                    <label><input type="checkbox" id="caseSensitive"> Case sensitive</label>
+                    <label><input type="checkbox" id="currentBookOnly"> Within selected book only</label>
+                </div>
+            </div>
+
+            <div class="navigation-controls">
+                <div class="select-group">
+                    <label for="bookSelect">Book (புத்தகம்)</label>
+                    <select id="bookSelect"></select>
+                </div>
+                <div class="select-group">
+                    <label for="chapterSelect">Chapter (அதிகாரம்)</label>
+                    <select id="chapterSelect"></select>
+                </div>
+                <div class="font-controls">
+                    <button id="fontDecrease" class="icon-btn" title="Decrease Font Size"><i
+                            class='bx bx-font'></i>-</button>
+                    <button id="fontIncrease" class="icon-btn" title="Increase Font Size"><i
+                            class='bx bx-font'></i>+</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper (Right Side) -->
+        <div class="main-content">
+            <!-- Loading indicator for initial JSON load -->
+            <div id="loader" class="loader">
+                <div class="spinner"></div>
+                <p>வேதாகமம் ஏற்றப்படுகிறது...</p>
+            </div>
+
+            <!-- Main Content Area: Verses -->
+            <section id="contentArea" class="content-area hidden">
+                <div class="chapter-header">
+                    <h2 id="chapterTitle">ஆதியாகமம் 1</h2>
+                </div>
+                <div id="versesContainer" class="verses-container">
+                    <!-- Verses will be dynamically injected here -->
+                </div>
+
+                <div class="chapter-navigation">
+                    <button id="prevChapter" class="nav-btn"><i class='bx bx-chevron-left'></i> Previous</button>
+                    <button id="nextChapter" class="nav-btn">Next <i class='bx bx-chevron-right'></i></button>
+                </div>
+            </section>
+
+            <!-- Search Results Area -->
+            <section id="searchResultsArea" class="search-results-area hidden">
+                <div class="search-header">
+                    <h2>Search Results <span id="resultCount" class="badge">0</span></h2>
+                    <button id="closeSearchBtn" class="primary-btn text-btn">Close Search</button>
+                </div>
+                <div id="searchResultsContainer" class="verses-container">
+                    <!-- Search results injected here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Bookmarks Sidebar overlay -->
+    <div id="bookmarksOverlay" class="overlay hidden">
+        <aside class="bookmarks-sidebar">
+            <div class="sidebar-header">
+                <h2>Bookmarks</h2>
+                <button id="closeBookmarksBtn" class="icon-btn"><i class='bx bx-x'></i></button>
+            </div>
+            <div id="bookmarksList" class="bookmarks-list">
+                <!-- Bookmarked items here -->
+            </div>
+        </aside>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" class="scroll-top-btn"><i class='bx bx-up-arrow-alt'></i></button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Action completed</div>
+
+    <script src="bible.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
